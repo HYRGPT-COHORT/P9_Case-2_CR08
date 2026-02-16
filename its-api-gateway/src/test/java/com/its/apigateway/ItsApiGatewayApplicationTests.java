@@ -1,0 +1,13 @@
+package com.its.apigateway;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class ItsApiGatewayApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

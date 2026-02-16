@@ -1,0 +1,25 @@
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:9001/eureka/
+    registry-fetch-interval-seconds: 30
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+          - id: its-user-details
+            uri: lb://its-user-details
+            predicates:
+            - Path=/users/**
+          - id: its-project
+            uri: lb://its-project
+            predicates:
+            - Path=/projects/**
+          - id: its-issue
+            uri: lb://its-issue
+            predicates:
+            - Path=/issues/**
